@@ -75,7 +75,7 @@ class RejectedNotificationsSpec
       DeclarationHoldingPage.waitForClass("govuk-warning-text__text")
       Then("User validates ducr warning on rejected notifications page")
       RejectedNotificationPage.duplicateDucrWarning().getText must include(
-        "DUCR previously used within the last 12 months."
+        "External Validation DUCR result: validation errors encountered."
       )
       When("User clicks on Ducr change link to fix error")
       RejectedNotificationPage.FixErrorsAndValidateWarning("Ducr")
