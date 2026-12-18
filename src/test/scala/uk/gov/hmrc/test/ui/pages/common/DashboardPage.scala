@@ -40,10 +40,10 @@ object DashboardPage extends BasePage {
 
   def title: String =
     selectedTab.getText.trim match {
-      case "Cancelled & expired" => "Your cancelled and expired declarations"
-      case "Rejected"            => "Your rejected declarations"
-      case "Action needed"       => "Action needed on your declarations"
-      case "Submitted"           => "Your submitted declarations"
+      case "Cancelled or expired" => "Your cancelled and expired declarations"
+      case "Rejected"             => "Your rejected declarations"
+      case "Action needed"        => "Action needed on your declarations"
+      case "Submitted"            => "Your submitted declarations"
       case other =>
         throw new IllegalStateException(s"Unexpected dashboard tab: $other")
     }
@@ -94,10 +94,11 @@ object DashboardPage extends BasePage {
 
   def clickOnTab(tab: String): Unit =
     tab match {
-      case "Submitted"           => clickById("submitted-submissions-tab")
-      case "Action needed"       => clickById("action-submissions-tab")
-      case "Rejected"            => clickById("rejected-submissions-tab")
-      case "Cancelled & expired" => clickById("cancelled-submissions-tab")
+      case "Submitted"            => clickById("submitted-submissions-tab")
+      case "Action needed"        => clickById("action-submissions-tab")
+      case "Rejected"             => clickById("rejected-submissions-tab")
+      case "Cancelled or expired" => clickById("cancelled-submissions-tab")
+      case "Seized or Destroyed"  => clickById("seized-submissions-tab")
     }
 
   def viewPaginationComponent(): Unit = {
@@ -183,6 +184,20 @@ object DashboardPage extends BasePage {
     DashboardPage.checkPage()
   }
 
+  def seizedDeclarationNavigateToDashboardPage(): Unit = {
+    CommonPage.continue()
+    SummaryPage.checkPage()
+    SummaryPage.clickContinueOnSummary()
+    SubmitYourDeclarationPage.checkPage()
+    SubmitYourDeclarationPage.fillPage()
+    DeclarationHoldingPage.checkPage()
+    DeclarationHoldingPage.fillPage()
+    ConfirmationPage.checkPage()
+    ChoicePage.navigateToPage(ChoicePage.path)
+    ChoicePage.fillPage("Manage Submit Declaration")
+    DashboardPage.checkPage()
+  }
+
   def validateDashboardQueryRaised(): Unit = {
     DashboardPage.clickOnTab("Action needed")
     DashboardPage.refreshPage()
@@ -232,15 +247,27 @@ object DashboardPage extends BasePage {
   }
 
   def validateDashboardDeclarationExpiredOnDeparture(): Unit = {
-    DashboardPage.clickOnTab("Cancelled & expired")
+    DashboardPage.clickOnTab("Cancelled or expired")
     DashboardPage.refreshPage()
-    DashboardPage.validateDashboard("Cancelled & expired", "Declaration expired (no departure)")
+    DashboardPage.validateDashboard("Cancelled or expired", "Declaration expired (no departure)")
+  }
+
+  def validateDashboardGoodsSeized(): Unit = {
+    DashboardPage.clickOnTab("Seized or Destroyed")
+    DashboardPage.refreshPage()
+    DashboardPage.validateDashboard("Seized or destroyed", "Goods seized")
+  }
+
+  def validateDashboardGoodsDestroyed(): Unit = {
+    DashboardPage.clickOnTab("Seized or Destroyed")
+    DashboardPage.refreshPage()
+    DashboardPage.validateDashboard("Seized or destroyed", "Goods destroyed")
   }
 
   def validateDashboardDeclarationExpiredOnArrival(): Unit = {
-    DashboardPage.clickOnTab("Cancelled & expired")
+    DashboardPage.clickOnTab("Cancelled or expired")
     DashboardPage.refreshPage()
-    DashboardPage.validateDashboard("Cancelled & expired", "Declaration expired (no arrival)")
+    DashboardPage.validateDashboard("Cancelled or expired", "Declaration expired (no arrival)")
   }
 
   def validateDashboardPending(): Unit = {
@@ -274,9 +301,9 @@ object DashboardPage extends BasePage {
   }
 
   def validateDashboardCancelled(): Unit = {
-    DashboardPage.clickOnTab("Cancelled & expired")
+    DashboardPage.clickOnTab("Cancelled or expired")
     DashboardPage.refreshPage()
-    DashboardPage.validateDashboard("Cancelled & expired", "Cancelled")
+    DashboardPage.validateDashboard("Cancelled or expired", "Cancelled")
   }
 
   def validateDeclarationDetailsOnDeclarationInformationPage(): Unit = {

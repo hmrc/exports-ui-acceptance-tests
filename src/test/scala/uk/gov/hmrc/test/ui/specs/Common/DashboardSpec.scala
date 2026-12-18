@@ -234,6 +234,32 @@ class DashboardSpec
       validateDashboardDeclarationDetained()
       And("User validate details on declaration information page")
       validateDeclarationDetailsOnDeclarationInformationPage()
+
+      // Submit a arrived declaration with LRN starting with S to check Seized status//
+      When("User clicks on copy link and land on copy declaration page")
+      DeclarationInformationPage.copyDeclaration()
+      CopyDeclarationPage.checkPage()
+      And("User enters ducr 8GB123456469274-101SHIP1 and lrn starting with S9 prefix")
+      CopyDeclarationPage.fillPage("8GB123456469274-101SHIP1", "S9")
+      And("User continues their journey to Dashboard page")
+      seizedDeclarationNavigateToDashboardPage()
+      Then("User validate declaration details on Seized & destroyed tab and check Status is Goods seized ")
+      validateDashboardGoodsSeized()
+      And("User validate details on declaration information page")
+      validateDeclarationDetailsOnDeclarationInformationPage()
+
+      // Submit a arrived declaration with LRN starting with T to check Destroyed status//
+      When("User clicks on copy link and land on copy declaration page")
+      DeclarationInformationPage.copyDeclaration()
+      CopyDeclarationPage.checkPage()
+      And("User enters ducr 8GB123456469274-101SHIP1 and lrn starting with T9 prefix")
+      CopyDeclarationPage.fillPage("8GB123456469274-101SHIP1", "T9")
+      And("User continues their journey to Dashboard page")
+      seizedDeclarationNavigateToDashboardPage()
+      Then("User validate declaration details on Seized & destroyed tab and check Status is Goods destroyed")
+      validateDashboardGoodsDestroyed()
+      And("User validate details on declaration information page")
+      validateDeclarationDetailsOnDeclarationInformationPage()
     }
     /* Below scenario -
     # 1. Validates View Print link
