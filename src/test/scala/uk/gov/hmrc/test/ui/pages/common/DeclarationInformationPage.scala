@@ -58,7 +58,9 @@ object DeclarationInformationPage extends BasePage {
       "Status of ‘Documents required’",
       "Status of ‘Query raised’",
       "Status of ‘Goods being examined’",
-      "Status of ‘Declaration detained’"
+      "Status of ‘Declaration detained’",
+      "Status of ‘Goods seized’",
+      "Status of ‘Goods destroyed’"
     )
 
     val modifiedList =
